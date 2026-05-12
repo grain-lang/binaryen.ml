@@ -848,6 +848,16 @@ function caml_binaryen_expression_id_throw() {
 function caml_binaryen_expression_id_rethrow() {
   return Binaryen.RethrowId;
 }
+//Provides: caml_binaryen_expression_id_try_table
+//Requires: Binaryen
+function caml_binaryen_expression_id_try_table() {
+  return Binaryen.TryTableId;
+}
+//Provides: caml_binaryen_expression_id_throw_ref
+//Requires: Binaryen
+function caml_binaryen_expression_id_throw_ref() {
+  return Binaryen.ThrowRefId;
+}
 //Provides: caml_binaryen_expression_id_tuple_make
 //Requires: Binaryen
 function caml_binaryen_expression_id_tuple_make() {
@@ -2127,6 +2137,151 @@ function caml_binaryen_throw_insert_operand_at(expr, index, operandExpr) {
 //Requires: Binaryen
 function caml_binaryen_throw_remove_operand_at(expr, index) {
   return Binaryen.Throw.removeOperandAt(expr, index);
+}
+
+//Provides: caml_binaryen_try_table
+//Requires: caml_jsstring_of_string, caml_list_to_js_array
+function caml_binaryen_try_table(wasm_mod, body, catch_tags, catch_dests, catch_refs) {
+  var tags = caml_list_to_js_array(catch_tags).map(function (t) {
+    return t ? caml_jsstring_of_string(t[1]) : null;
+  });
+  var dests = caml_list_to_js_array(catch_dests).map(caml_jsstring_of_string);
+  var refs = caml_list_to_js_array(catch_refs);
+  var catches = tags.map(function (tag, i) {
+    return { 'tag': tag, 'dest': dests[i], 'ref': refs[i] ? true : false };
+  });
+  return wasm_mod.try_table(body, catches);
+}
+
+//Provides: caml_binaryen_throw_ref
+function caml_binaryen_throw_ref(wasm_mod, exnref) {
+  return wasm_mod.throw_ref(exnref);
+}
+
+//Provides: caml_binaryen_try_table_get_body
+//Requires: Binaryen
+function caml_binaryen_try_table_get_body(expr) {
+  return Binaryen.TryTable.getBody(expr);
+}
+
+//Provides: caml_binaryen_try_table_set_body
+//Requires: Binaryen
+function caml_binaryen_try_table_set_body(expr, bodyExpr) {
+  Binaryen.TryTable.setBody(expr, bodyExpr);
+}
+
+//Provides: caml_binaryen_try_table_get_num_catches
+//Requires: Binaryen
+function caml_binaryen_try_table_get_num_catches(expr) {
+  return Binaryen.TryTable.getNumCatches(expr);
+}
+
+//Provides: caml_binaryen_try_table_get_catch_tag_at
+//Requires: Binaryen, caml_string_of_jsstring, to_option
+function caml_binaryen_try_table_get_catch_tag_at(expr, index) {
+  var tag = Binaryen.TryTable.getCatchAt(expr, index)['tag'];
+  var str = tag != null ? caml_string_of_jsstring(tag) : null;
+  return to_option(str);
+}
+
+//Provides: caml_binaryen_try_table_set_catch_tag_at
+//Requires: Binaryen, caml_jsstring_of_string
+function caml_binaryen_try_table_set_catch_tag_at(expr, index, catchTag, sentType) {
+  var clause = Binaryen.TryTable.getCatchAt(expr, index);
+  Binaryen.TryTable.setCatchAt(expr, index, {
+    'tag': catchTag ? caml_jsstring_of_string(catchTag[1]) : null,
+    'dest': clause['dest'],
+    'ref': clause['ref'],
+    'sentType': sentType
+  });
+}
+
+//Provides: caml_binaryen_try_table_get_catch_dest_at
+//Requires: Binaryen, caml_string_of_jsstring
+function caml_binaryen_try_table_get_catch_dest_at(expr, index) {
+  return caml_string_of_jsstring(Binaryen.TryTable.getCatchAt(expr, index)['dest']);
+}
+
+//Provides: caml_binaryen_try_table_set_catch_dest_at
+//Requires: Binaryen, caml_jsstring_of_string
+function caml_binaryen_try_table_set_catch_dest_at(expr, index, catchDest) {
+  var clause = Binaryen.TryTable.getCatchAt(expr, index);
+  Binaryen.TryTable.setCatchAt(expr, index, {
+    'tag': clause['tag'],
+    'dest': caml_jsstring_of_string(catchDest),
+    'ref': clause['ref'],
+    'sentType': clause['sentType']
+  });
+}
+
+//Provides: caml_binaryen_try_table_is_catch_ref_at
+//Requires: Binaryen, caml_js_to_bool
+function caml_binaryen_try_table_is_catch_ref_at(expr, index) {
+  return caml_js_to_bool(Binaryen.TryTable.getCatchAt(expr, index)['ref']);
+}
+
+//Provides: caml_binaryen_try_table_set_catch_ref_at
+//Requires: Binaryen
+function caml_binaryen_try_table_set_catch_ref_at(expr, index, catchRef, sentType) {
+  var clause = Binaryen.TryTable.getCatchAt(expr, index);
+  Binaryen.TryTable.setCatchAt(expr, index, {
+    'tag': clause['tag'],
+    'dest': clause['dest'],
+    'ref': catchRef ? true : false,
+    'sentType': sentType
+  });
+}
+
+//Provides: caml_binaryen_try_table_get_sent_type_at
+//Requires: Binaryen
+function caml_binaryen_try_table_get_sent_type_at(expr, index) {
+  return Binaryen.TryTable.getCatchAt(expr, index)['sentType'];
+}
+
+//Provides: caml_binaryen_try_table_append_catch
+//Requires: Binaryen, caml_jsstring_of_string
+function caml_binaryen_try_table_append_catch(expr, catchTag, catchDest, catchRef, sentType) {
+  return Binaryen.TryTable.appendCatch(expr, {
+    'tag': catchTag ? caml_jsstring_of_string(catchTag[1]) : null,
+    'dest': caml_jsstring_of_string(catchDest),
+    'ref': catchRef ? true : false,
+    'sentType': sentType
+  });
+}
+
+//Provides: caml_binaryen_try_table_insert_catch_at
+//Requires: Binaryen, caml_jsstring_of_string
+function caml_binaryen_try_table_insert_catch_at(expr, index, catchTag, catchDest, catchRef, sentType) {
+  Binaryen.TryTable.insertCatchAt(expr, index, {
+    'tag': catchTag ? caml_jsstring_of_string(catchTag[1]) : null,
+    'dest': caml_jsstring_of_string(catchDest),
+    'ref': catchRef ? true : false,
+    'sentType': sentType
+  });
+}
+
+//Provides: caml_binaryen_try_table_remove_catch_at
+//Requires: Binaryen, caml_string_of_jsstring
+function caml_binaryen_try_table_remove_catch_at(expr, index) {
+  return caml_string_of_jsstring(Binaryen.TryTable.removeCatchAt(expr, index));
+}
+
+//Provides: caml_binaryen_try_table_has_catch_all
+//Requires: Binaryen, caml_js_to_bool
+function caml_binaryen_try_table_has_catch_all(expr) {
+  return caml_js_to_bool(Binaryen.TryTable.hasCatchAll(expr));
+}
+
+//Provides: caml_binaryen_throw_ref_get_exnref
+//Requires: Binaryen
+function caml_binaryen_throw_ref_get_exnref(expr) {
+  return Binaryen.ThrowRef.getExnref(expr);
+}
+
+//Provides: caml_binaryen_throw_ref_set_exnref
+//Requires: Binaryen
+function caml_binaryen_throw_ref_set_exnref(expr, exnrefExpr) {
+  Binaryen.ThrowRef.setExnref(expr, exnrefExpr);
 }
 
 // Table operations
