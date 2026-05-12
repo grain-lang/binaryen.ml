@@ -384,6 +384,85 @@ let try_catch_all_1 =
     ]
     (Some (Expression.Const.make wasm_mod (Literal.int32 3l)))
 
+let try_table_block =
+  Expression.Block.make wasm_mod "tt_catch_dest"
+    [
+      Expression.Try_table.make wasm_mod
+        (Expression.Throw.make wasm_mod "foo"
+           [ Expression.Const.make wasm_mod (Literal.int32 1l) ])
+        [ (None, "tt_catch_dest", false) ];
+    ]
+
+let try_table = Expression.Block.get_child_at try_table_block 0
+let _ = assert (Expression.get_kind try_table = Expression.TryTable)
+let _ = assert (Expression.Try_table.get_num_catches try_table = 1)
+let _ = assert (Expression.Try_table.get_catch_tag_at try_table 0 = None)
+
+let _ =
+  assert (Expression.Try_table.get_catch_dest_at try_table 0 = "tt_catch_dest")
+
+let _ = assert (Expression.Try_table.is_catch_ref_at try_table 0 = false)
+let _ = assert (Expression.Try_table.has_catch_all try_table = true)
+
+let try_table_scratch =
+  Expression.Try_table.make wasm_mod
+    (Expression.Nop.make wasm_mod)
+    [ (Some "foo", "d0", false); (Some "bar", "d1", true); (None, "d2", true) ]
+
+let _ = assert (Expression.Try_table.get_num_catches try_table_scratch = 3)
+
+let _ =
+  assert (Expression.Try_table.get_catch_tag_at try_table_scratch 0 = Some "foo")
+
+let _ =
+  assert (Expression.Try_table.get_catch_tag_at try_table_scratch 2 = None)
+
+let _ =
+  assert (Expression.Try_table.is_catch_ref_at try_table_scratch 0 = false)
+
+let _ = assert (Expression.Try_table.is_catch_ref_at try_table_scratch 1 = true)
+let _ = assert (Expression.Try_table.has_catch_all try_table_scratch = true)
+
+let sent_type_arity index =
+  Type.expand (Expression.Try_table.get_sent_type_at try_table_scratch index)
+  |> Array.length
+
+let _ = assert (sent_type_arity 0 = 1)
+let _ = assert (sent_type_arity 1 = 2)
+
+let i32_exnref_sent_type =
+  Expression.Try_table.get_sent_type_at try_table_scratch 1
+
+let _ =
+  Expression.Try_table.set_catch_tag_at try_table_scratch 0 (Some "bar")
+    Type.int32
+
+let _ =
+  assert (Expression.Try_table.get_catch_tag_at try_table_scratch 0 = Some "bar")
+
+let _ =
+  Expression.Try_table.set_catch_ref_at try_table_scratch 0 true
+    i32_exnref_sent_type
+
+let _ = assert (Expression.Try_table.is_catch_ref_at try_table_scratch 0 = true)
+let _ = assert (sent_type_arity 0 = 2)
+
+let _ =
+  assert (
+    Expression.Try_table.append_catch try_table_scratch (Some "foo") "d3" false
+      Type.int32
+    = 3)
+
+let _ = assert (Expression.Try_table.get_num_catches try_table_scratch = 4)
+let _ = assert (Expression.Try_table.remove_catch_at try_table_scratch 3 = "d3")
+let _ = assert (Expression.Try_table.get_num_catches try_table_scratch = 3)
+
+let throw_ref_null =
+  Expression.Throw_ref.make wasm_mod
+    (Expression.Ref.null wasm_mod (Heap_type.noexn ()))
+
+let _ = assert (Expression.get_kind throw_ref_null = Expression.ThrowRef)
+
 (* Create an imported "write" function i32 (externref, i32, i32) *)
 (* Similar to the example here: https://bytecodealliance.org/articles/reference-types-in-wasmtime *)
 
@@ -413,8 +492,14 @@ let _ =
          Expression.Drop.make wasm_mod try_catch_all_1;
        ])
 
+let _ =
+  Function.add_function wasm_mod "try_table" Type.none Type.none [||]
+    (Expression.Block.make wasm_mod "tt_blk"
+       [ try_table_block; throw_ref_null ])
+
 let _ = Export.add_function_export wasm_mod "hello" "hello"
 let _ = Export.add_function_export wasm_mod "try" "try"
+let _ = Export.add_function_export wasm_mod "try_table" "try_table"
 let _ = Module.validate wasm_mod
 
 (* Create a function that does gc *)
