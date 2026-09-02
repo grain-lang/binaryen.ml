@@ -1,5 +1,5 @@
 {
-  "checksum": "45936021905417ef32adcb0ce652436c",
+  "checksum": "f30e8362b674feb0da21c834f89e6ea0",
   "root": "@grain/binaryen.ml@link-dev:./package.json",
   "node": {
     "ocaml@5.3.0@d41d8cd9": {
@@ -40,11 +40,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -53,29 +53,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/xdg@opam:3.24.2@cb11774c": {
-      "id": "@opam/xdg@opam:3.24.2@cb11774c",
+    "@opam/xdg@opam:3.25.0@2eea8cf9": {
+      "id": "@opam/xdg@opam:3.25.0@2eea8cf9",
       "name": "@opam/xdg",
-      "version": "opam:3.24.2",
+      "version": "opam:3.25.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/47/472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a",
-          "archive:https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+          "archive:https://opam.ocaml.org/cache/sha256/1d/1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b",
+          "archive:https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
         ],
         "opam": {
           "name": "xdg",
-          "version": "3.24.2",
-          "path": "esy.lock/opam/xdg.3.24.2"
+          "version": "3.25.0",
+          "path": "esy.lock/opam/xdg.3.25.0"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -105,7 +105,7 @@
         "ocaml@5.3.0@d41d8cd9", "@opam/topkg@opam:1.1.1@2377d2f8",
         "@opam/ocamlfind@opam:1.9.8@c9de249d",
         "@opam/ocamlbuild@opam:0.16.1@6ccbffe8",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [ "ocaml@5.3.0@d41d8cd9" ],
@@ -138,7 +138,7 @@
         "@opam/uucp@opam:18.0.0@942b0b80", "@opam/topkg@opam:1.1.1@2377d2f8",
         "@opam/ocamlfind@opam:1.9.8@c9de249d",
         "@opam/ocamlbuild@opam:0.16.1@6ccbffe8",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
@@ -172,7 +172,7 @@
         "ocaml@5.3.0@d41d8cd9", "@opam/topkg@opam:1.1.1@2377d2f8",
         "@opam/ocamlfind@opam:1.9.8@c9de249d",
         "@opam/ocamlbuild@opam:0.16.1@6ccbffe8",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [ "ocaml@5.3.0@d41d8cd9" ],
@@ -235,7 +235,7 @@
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4",
         "@opam/base-unix@opam:base@87d0b2eb",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
@@ -243,7 +243,7 @@
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4",
         "@opam/base-unix@opam:base@87d0b2eb"
       ],
@@ -272,12 +272,12 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/base@opam:v0.17.3@1b4d501e",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/base@opam:v0.17.3@1b4d501e"
       ],
       "available": [
@@ -305,11 +305,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -336,11 +336,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -405,12 +405,12 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/ppxlib@opam:0.39.0@c925e4a9",
-        "@opam/gen@opam:1.1@55327887", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/gen@opam:1.1@55327887", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/ppxlib@opam:0.39.0@c925e4a9",
-        "@opam/gen@opam:1.1@55327887", "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/gen@opam:1.1@55327887", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -419,8 +419,8 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/re@opam:1.14.0@62aa9f42": {
-      "id": "@opam/re@opam:1.14.0@62aa9f42",
+    "@opam/re@opam:1.14.0@b87e89ed": {
+      "id": "@opam/re@opam:1.14.0@b87e89ed",
       "name": "@opam/re",
       "version": "opam:1.14.0",
       "source": {
@@ -437,11 +437,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -471,13 +471,13 @@
         "ocaml@5.3.0@d41d8cd9", "@opam/sexplib0@opam:v0.17.0@db8af2c0",
         "@opam/ppx_derivers@opam:1.2.1@d78727cd",
         "@opam/ocaml-compiler-libs@opam:v0.17.0@6bdcfede",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/sexplib0@opam:v0.17.0@db8af2c0",
         "@opam/ppx_derivers@opam:1.2.1@d78727cd",
         "@opam/ocaml-compiler-libs@opam:v0.17.0@6bdcfede",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -505,11 +505,11 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -536,11 +536,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -567,11 +567,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -598,11 +598,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -630,14 +630,14 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/ocamlfind@opam:1.9.8@c9de249d",
-        "@opam/dune@opam:3.24.2@dc9091c2",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/dune@opam:3.25.0@e9482589",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/ocamlfind@opam:1.9.8@c9de249d",
-        "@opam/dune@opam:3.24.2@dc9091c2",
-        "@opam/cmdliner@opam:2.1.1@071b019b"
+        "@opam/dune@opam:3.25.0@e9482589",
+        "@opam/cmdliner@opam:2.1.2@2365ab15"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -646,29 +646,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/ocamlformat-rpc-lib@opam:0.29.0@6c183c49": {
-      "id": "@opam/ocamlformat-rpc-lib@opam:0.29.0@6c183c49",
+    "@opam/ocamlformat-rpc-lib@opam:0.30.0@15b640df": {
+      "id": "@opam/ocamlformat-rpc-lib@opam:0.30.0@15b640df",
       "name": "@opam/ocamlformat-rpc-lib",
-      "version": "opam:0.29.0",
+      "version": "opam:0.30.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/da/dac77f0a957ae782bb4b869b07b9803a872a34f8c1eae8901b42d21b623c9db5#sha256:dac77f0a957ae782bb4b869b07b9803a872a34f8c1eae8901b42d21b623c9db5",
-          "archive:https://github.com/ocaml-ppx/ocamlformat/releases/download/0.29.0/ocamlformat-0.29.0.tbz#sha256:dac77f0a957ae782bb4b869b07b9803a872a34f8c1eae8901b42d21b623c9db5"
+          "archive:https://opam.ocaml.org/cache/sha256/58/586a5cc2f4aa5949d2059189eb2dd25d3505fc9224f4b07b994ca819ec640de4#sha256:586a5cc2f4aa5949d2059189eb2dd25d3505fc9224f4b07b994ca819ec640de4",
+          "archive:https://github.com/ocaml-ppx/ocamlformat/releases/download/0.30.0/ocamlformat-0.30.0.tbz#sha256:586a5cc2f4aa5949d2059189eb2dd25d3505fc9224f4b07b994ca819ec640de4"
         ],
         "opam": {
           "name": "ocamlformat-rpc-lib",
-          "version": "0.29.0",
-          "path": "esy.lock/opam/ocamlformat-rpc-lib.0.29.0"
+          "version": "0.30.0",
+          "path": "esy.lock/opam/ocamlformat-rpc-lib.0.30.0"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4"
       ],
       "available": [
@@ -700,16 +700,16 @@
         "@opam/uuseg@opam:18.0.0@e4b4a7ed",
         "@opam/stdio@opam:v0.17.0@80c625cc",
         "@opam/ocp-indent@opam:1.9.0@4c8ca689",
-        "@opam/ocaml-version@opam:4.1.4@1e413173",
+        "@opam/ocaml-version@opam:4.1.6@4d422df0",
         "@opam/menhirSdk@opam:20260209@1b57a7c9",
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhir@opam:20260209@61084610",
         "@opam/fpath@opam:0.7.3@d817a3b5",
-        "@opam/fix@opam:20250919@c2fe39ac",
+        "@opam/fix@opam:20261126@068cc785",
         "@opam/either@opam:1.0.0@378fa7c4",
-        "@opam/dune-build-info@opam:3.24.2@e3506498",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/dune-build-info@opam:3.25.0@15acf5c7",
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@opam/camlp-streams@opam:5.0.1@8e96208c",
         "@opam/base@opam:v0.17.3@1b4d501e",
         "@opam/astring@opam:0.8.5@9975798d",
@@ -720,16 +720,16 @@
         "@opam/uuseg@opam:18.0.0@e4b4a7ed",
         "@opam/stdio@opam:v0.17.0@80c625cc",
         "@opam/ocp-indent@opam:1.9.0@4c8ca689",
-        "@opam/ocaml-version@opam:4.1.4@1e413173",
+        "@opam/ocaml-version@opam:4.1.6@4d422df0",
         "@opam/menhirSdk@opam:20260209@1b57a7c9",
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhir@opam:20260209@61084610",
         "@opam/fpath@opam:0.7.3@d817a3b5",
-        "@opam/fix@opam:20250919@c2fe39ac",
+        "@opam/fix@opam:20261126@068cc785",
         "@opam/either@opam:1.0.0@378fa7c4",
-        "@opam/dune-build-info@opam:3.24.2@e3506498",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/dune-build-info@opam:3.25.0@15acf5c7",
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@opam/camlp-streams@opam:5.0.1@8e96208c",
         "@opam/base@opam:v0.17.3@1b4d501e",
         "@opam/astring@opam:0.8.5@9975798d"
@@ -759,17 +759,17 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/re@opam:1.14.0@62aa9f42",
+        "ocaml@5.3.0@d41d8cd9", "@opam/re@opam:1.14.0@b87e89ed",
         "@opam/ocamlformat-lib@opam:0.29.0@787c343d",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/re@opam:1.14.0@62aa9f42",
+        "ocaml@5.3.0@d41d8cd9", "@opam/re@opam:1.14.0@b87e89ed",
         "@opam/ocamlformat-lib@opam:0.29.0@787c343d",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/cmdliner@opam:2.1.1@071b019b"
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/cmdliner@opam:2.1.2@2365ab15"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -829,11 +829,11 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/dyn@opam:3.20.2@a43d3aee",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/dyn@opam:3.20.2@a43d3aee",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -870,29 +870,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/ocaml_intrinsics_kernel@opam:v0.17.2@c97ac62b": {
-      "id": "@opam/ocaml_intrinsics_kernel@opam:v0.17.2@c97ac62b",
+    "@opam/ocaml_intrinsics_kernel@opam:v0.17.3@f93275c3": {
+      "id": "@opam/ocaml_intrinsics_kernel@opam:v0.17.3@f93275c3",
       "name": "@opam/ocaml_intrinsics_kernel",
-      "version": "opam:v0.17.2",
+      "version": "opam:v0.17.3",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/md5/94/94d4734d6844417053e93ef0e3b26e33#md5:94d4734d6844417053e93ef0e3b26e33",
-          "archive:https://github.com/janestreet/ocaml_intrinsics_kernel/archive/refs/tags/v0.17.2.tar.gz#md5:94d4734d6844417053e93ef0e3b26e33"
+          "archive:https://opam.ocaml.org/cache/md5/73/738ca3780892c3b30eafeb934d7026eb#md5:738ca3780892c3b30eafeb934d7026eb",
+          "archive:https://github.com/janestreet/ocaml_intrinsics_kernel/archive/refs/tags/v0.17.3.tar.gz#md5:738ca3780892c3b30eafeb934d7026eb"
         ],
         "opam": {
           "name": "ocaml_intrinsics_kernel",
-          "version": "v0.17.2",
-          "path": "esy.lock/opam/ocaml_intrinsics_kernel.v0.17.2"
+          "version": "v0.17.3",
+          "path": "esy.lock/opam/ocaml_intrinsics_kernel.v0.17.3"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -901,29 +901,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/ocaml-version@opam:4.1.4@1e413173": {
-      "id": "@opam/ocaml-version@opam:4.1.4@1e413173",
+    "@opam/ocaml-version@opam:4.1.6@4d422df0": {
+      "id": "@opam/ocaml-version@opam:4.1.6@4d422df0",
       "name": "@opam/ocaml-version",
-      "version": "opam:4.1.4",
+      "version": "opam:4.1.6",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/md5/16/16b2f5a111525588fc52655baf9c3d38#md5:16b2f5a111525588fc52655baf9c3d38",
-          "archive:https://github.com/ocurrent/ocaml-version/releases/download/v4.1.4/ocaml-version-4.1.4.tbz#md5:16b2f5a111525588fc52655baf9c3d38"
+          "archive:https://opam.ocaml.org/cache/md5/97/9771c76b10fc1506ba4f0dcc81c118f7#md5:9771c76b10fc1506ba4f0dcc81c118f7",
+          "archive:https://github.com/ocurrent/ocaml-version/releases/download/v4.1.6/ocaml-version-4.1.6.tbz#md5:9771c76b10fc1506ba4f0dcc81c118f7"
         ],
         "opam": {
           "name": "ocaml-version",
-          "version": "4.1.4",
-          "path": "esy.lock/opam/ocaml-version.4.1.4"
+          "version": "4.1.6",
+          "path": "esy.lock/opam/ocaml-version.4.1.6"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -951,22 +951,22 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/xdg@opam:3.24.2@cb11774c",
+        "@opam/xdg@opam:3.25.0@2eea8cf9",
         "@opam/stdune@opam:3.20.2@c89dc074",
-        "@opam/spawn@opam:v0.17.0@d0f69739", "@opam/re@opam:1.14.0@62aa9f42",
+        "@opam/spawn@opam:v0.17.0@d0f69739", "@opam/re@opam:1.14.0@b87e89ed",
         "@opam/ppx_yojson_conv_lib@opam:v0.17.0@e7e988bb",
         "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/ocamlformat-rpc-lib@opam:0.29.0@6c183c49",
+        "@opam/ocamlformat-rpc-lib@opam:0.30.0@15b640df",
         "@opam/ocamlc-loc@opam:3.20.2@4ca99b2f",
-        "@opam/merlin-lib@opam:5.5-503@dae82f4f",
+        "@opam/merlin-lib@opam:5.6-503@f2a59b18",
         "@opam/lsp@opam:1.23.1@22e2f8da",
         "@opam/jsonrpc@opam:1.23.1@f2566740",
         "@opam/fiber@opam:3.7.0@bf633a34", "@opam/dyn@opam:3.20.2@a43d3aee",
         "@opam/dune-rpc@opam:3.20.2@c55481ce",
-        "@opam/dune-build-info@opam:3.24.2@e3506498",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/chrome-trace@opam:3.24.2@cd44885b",
+        "@opam/dune-build-info@opam:3.25.0@15acf5c7",
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/chrome-trace@opam:3.25.0@2d8f3b89",
         "@opam/camlp-streams@opam:5.0.1@8e96208c",
         "@opam/base@opam:v0.17.3@1b4d501e",
         "@opam/astring@opam:0.8.5@9975798d",
@@ -974,22 +974,22 @@
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/xdg@opam:3.24.2@cb11774c",
+        "@opam/xdg@opam:3.25.0@2eea8cf9",
         "@opam/stdune@opam:3.20.2@c89dc074",
-        "@opam/spawn@opam:v0.17.0@d0f69739", "@opam/re@opam:1.14.0@62aa9f42",
+        "@opam/spawn@opam:v0.17.0@d0f69739", "@opam/re@opam:1.14.0@b87e89ed",
         "@opam/ppx_yojson_conv_lib@opam:v0.17.0@e7e988bb",
         "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/ocamlformat-rpc-lib@opam:0.29.0@6c183c49",
+        "@opam/ocamlformat-rpc-lib@opam:0.30.0@15b640df",
         "@opam/ocamlc-loc@opam:3.20.2@4ca99b2f",
-        "@opam/merlin-lib@opam:5.5-503@dae82f4f",
+        "@opam/merlin-lib@opam:5.6-503@f2a59b18",
         "@opam/lsp@opam:1.23.1@22e2f8da",
         "@opam/jsonrpc@opam:1.23.1@f2566740",
         "@opam/fiber@opam:3.7.0@bf633a34", "@opam/dyn@opam:3.20.2@a43d3aee",
         "@opam/dune-rpc@opam:3.20.2@c55481ce",
-        "@opam/dune-build-info@opam:3.24.2@e3506498",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@opam/csexp@opam:1.5.2@46614bf4",
-        "@opam/chrome-trace@opam:3.24.2@cd44885b",
+        "@opam/dune-build-info@opam:3.25.0@15acf5c7",
+        "@opam/dune@opam:3.25.0@e9482589", "@opam/csexp@opam:1.5.2@46614bf4",
+        "@opam/chrome-trace@opam:3.25.0@2d8f3b89",
         "@opam/camlp-streams@opam:5.0.1@8e96208c",
         "@opam/base@opam:v0.17.3@1b4d501e",
         "@opam/astring@opam:0.8.5@9975798d"
@@ -1019,11 +1019,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1032,29 +1032,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/merlin-lib@opam:5.5-503@dae82f4f": {
-      "id": "@opam/merlin-lib@opam:5.5-503@dae82f4f",
+    "@opam/merlin-lib@opam:5.6-503@f2a59b18": {
+      "id": "@opam/merlin-lib@opam:5.6-503@f2a59b18",
       "name": "@opam/merlin-lib",
-      "version": "opam:5.5-503",
+      "version": "opam:5.6-503",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/67/67da3b34f2fea07678267309f61da4a2c6f08298de0dc59655b8d30fd8269af1#sha256:67da3b34f2fea07678267309f61da4a2c6f08298de0dc59655b8d30fd8269af1",
-          "archive:https://github.com/ocaml/merlin/releases/download/v5.5-503/merlin-5.5-503.tbz#sha256:67da3b34f2fea07678267309f61da4a2c6f08298de0dc59655b8d30fd8269af1"
+          "archive:https://opam.ocaml.org/cache/sha256/b0/b0dcad092aaaf7a23f65ab9a089e8761bd665cc72357909e0ac6c2182f4fc2d4#sha256:b0dcad092aaaf7a23f65ab9a089e8761bd665cc72357909e0ac6c2182f4fc2d4",
+          "archive:https://github.com/ocaml/merlin/releases/download/v5.6-503/merlin-5.6-503.tbz#sha256:b0dcad092aaaf7a23f65ab9a089e8761bd665cc72357909e0ac6c2182f4fc2d4"
         ],
         "opam": {
           "name": "merlin-lib",
-          "version": "5.5-503",
-          "path": "esy.lock/opam/merlin-lib.5.5-503"
+          "version": "5.6-503",
+          "path": "esy.lock/opam/merlin-lib.5.6-503"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4"
       ],
       "available": [
@@ -1082,11 +1082,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1113,11 +1113,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1144,11 +1144,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1175,11 +1175,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1210,14 +1210,14 @@
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhirGLR@opam:20260209@4817244a",
         "@opam/menhirCST@opam:20260209@a164990a",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/menhirSdk@opam:20260209@1b57a7c9",
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhirGLR@opam:20260209@4817244a",
         "@opam/menhirCST@opam:20260209@a164990a",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1248,14 +1248,14 @@
         "@opam/uutf@opam:1.0.4@ba7fbef7",
         "@opam/ppx_yojson_conv_lib@opam:v0.17.0@e7e988bb",
         "@opam/jsonrpc@opam:1.23.1@f2566740",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
         "@opam/uutf@opam:1.0.4@ba7fbef7",
         "@opam/ppx_yojson_conv_lib@opam:v0.17.0@e7e988bb",
         "@opam/jsonrpc@opam:1.23.1@f2566740",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1283,11 +1283,11 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/yojson@opam:3.0.0@b2c9a6c1",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1296,20 +1296,20 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/js_of_ocaml-compiler@opam:6.4.1@ca572695": {
-      "id": "@opam/js_of_ocaml-compiler@opam:6.4.1@ca572695",
+    "@opam/js_of_ocaml-compiler@opam:6.5.0@bbe5cb22": {
+      "id": "@opam/js_of_ocaml-compiler@opam:6.5.0@bbe5cb22",
       "name": "@opam/js_of_ocaml-compiler",
-      "version": "opam:6.4.1",
+      "version": "opam:6.5.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/e5/e59bbffcaefaba3191620556514b7f53bb3249e3f881a070d72724234dffd819#sha256:e59bbffcaefaba3191620556514b7f53bb3249e3f881a070d72724234dffd819",
-          "archive:https://github.com/ocsigen/js_of_ocaml/releases/download/6.4.1/js_of_ocaml-6.4.1.tbz#sha256:e59bbffcaefaba3191620556514b7f53bb3249e3f881a070d72724234dffd819"
+          "archive:https://opam.ocaml.org/cache/sha256/a9/a991ce25175a5a13240c8bf64354b8f35e0a8d7223b90bef01ba32bc6f929cf4#sha256:a991ce25175a5a13240c8bf64354b8f35e0a8d7223b90bef01ba32bc6f929cf4",
+          "archive:https://github.com/ocsigen/js_of_ocaml/releases/download/6.5.0/js_of_ocaml-6.5.0.tbz#sha256:a991ce25175a5a13240c8bf64354b8f35e0a8d7223b90bef01ba32bc6f929cf4"
         ],
         "opam": {
           "name": "js_of_ocaml-compiler",
-          "version": "6.4.1",
-          "path": "esy.lock/opam/js_of_ocaml-compiler.6.4.1"
+          "version": "6.5.0",
+          "path": "esy.lock/opam/js_of_ocaml-compiler.6.5.0"
         }
       },
       "overrides": [],
@@ -1322,8 +1322,8 @@
         "@opam/menhirSdk@opam:20260209@1b57a7c9",
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhir@opam:20260209@61084610",
-        "@opam/dune@opam:3.24.2@dc9091c2",
-        "@opam/cmdliner@opam:2.1.1@071b019b",
+        "@opam/dune@opam:3.25.0@e9482589",
+        "@opam/cmdliner@opam:2.1.2@2365ab15",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
@@ -1334,8 +1334,8 @@
         "@opam/menhirSdk@opam:20260209@1b57a7c9",
         "@opam/menhirLib@opam:20260209@f5704f2b",
         "@opam/menhir@opam:20260209@61084610",
-        "@opam/dune@opam:3.24.2@dc9091c2",
-        "@opam/cmdliner@opam:2.1.1@071b019b"
+        "@opam/dune@opam:3.25.0@e9482589",
+        "@opam/cmdliner@opam:2.1.2@2365ab15"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1363,11 +1363,11 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/seq@opam:base@5ed5af70",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/seq@opam:base@5ed5af70",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1410,29 +1410,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/fix@opam:20250919@c2fe39ac": {
-      "id": "@opam/fix@opam:20250919@c2fe39ac",
+    "@opam/fix@opam:20261126@068cc785": {
+      "id": "@opam/fix@opam:20261126@068cc785",
       "name": "@opam/fix",
-      "version": "opam:20250919",
+      "version": "opam:20261126",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/md5/af/af7099d1cf24654bd379953b8e3d063f#md5:af7099d1cf24654bd379953b8e3d063f",
-          "archive:https://gitlab.inria.fr/fpottier/fix/-/archive/20250919/archive.tar.gz#md5:af7099d1cf24654bd379953b8e3d063f"
+          "archive:https://opam.ocaml.org/cache/md5/01/0164bd9431c2290a676d0a0fb2b15009#md5:0164bd9431c2290a676d0a0fb2b15009",
+          "archive:https://gitlab.inria.fr/fpottier/fix/-/archive/20261126/archive.tar.gz#md5:0164bd9431c2290a676d0a0fb2b15009"
         ],
         "opam": {
           "name": "fix",
-          "version": "20250919",
-          "path": "esy.lock/opam/fix.20250919"
+          "version": "20261126",
+          "path": "esy.lock/opam/fix.20261126"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1460,12 +1460,12 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/stdune@opam:3.20.2@c89dc074",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/stdune@opam:3.20.2@c89dc074",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1492,11 +1492,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1525,12 +1525,12 @@
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1557,19 +1557,19 @@
       },
       "overrides": [],
       "dependencies": [
-        "@opam/xdg@opam:3.24.2@cb11774c",
+        "@opam/xdg@opam:3.25.0@2eea8cf9",
         "@opam/stdune@opam:3.20.2@c89dc074", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
         "@opam/ocamlc-loc@opam:3.20.2@4ca99b2f",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "@opam/xdg@opam:3.24.2@cb11774c",
+        "@opam/xdg@opam:3.25.0@2eea8cf9",
         "@opam/stdune@opam:3.20.2@c89dc074", "@opam/pp@opam:2.0.0@2177bbde",
         "@opam/ordering@opam:3.20.2@6865c105",
         "@opam/ocamlc-loc@opam:3.20.2@4ca99b2f",
-        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dyn@opam:3.20.2@a43d3aee", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4"
       ],
       "available": [
@@ -1579,31 +1579,31 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/dune-configurator@opam:3.24.2@7928eaef": {
-      "id": "@opam/dune-configurator@opam:3.24.2@7928eaef",
+    "@opam/dune-configurator@opam:3.25.0@b1d90d01": {
+      "id": "@opam/dune-configurator@opam:3.25.0@b1d90d01",
       "name": "@opam/dune-configurator",
-      "version": "opam:3.24.2",
+      "version": "opam:3.25.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/47/472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a",
-          "archive:https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+          "archive:https://opam.ocaml.org/cache/sha256/1d/1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b",
+          "archive:https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
         ],
         "opam": {
           "name": "dune-configurator",
-          "version": "3.24.2",
-          "path": "esy.lock/opam/dune-configurator.3.24.2"
+          "version": "3.25.0",
+          "path": "esy.lock/opam/dune-configurator.3.25.0"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4",
         "@opam/base-unix@opam:base@87d0b2eb",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@opam/csexp@opam:1.5.2@46614bf4",
         "@opam/base-unix@opam:base@87d0b2eb"
       ],
@@ -1614,29 +1614,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/dune-build-info@opam:3.24.2@e3506498": {
-      "id": "@opam/dune-build-info@opam:3.24.2@e3506498",
+    "@opam/dune-build-info@opam:3.25.0@15acf5c7": {
+      "id": "@opam/dune-build-info@opam:3.25.0@15acf5c7",
       "name": "@opam/dune-build-info",
-      "version": "opam:3.24.2",
+      "version": "opam:3.25.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/47/472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a",
-          "archive:https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+          "archive:https://opam.ocaml.org/cache/sha256/1d/1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b",
+          "archive:https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
         ],
         "opam": {
           "name": "dune-build-info",
-          "version": "3.24.2",
-          "path": "esy.lock/opam/dune-build-info.3.24.2"
+          "version": "3.25.0",
+          "path": "esy.lock/opam/dune-build-info.3.25.0"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1645,20 +1645,20 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/dune@opam:3.24.2@dc9091c2": {
-      "id": "@opam/dune@opam:3.24.2@dc9091c2",
+    "@opam/dune@opam:3.25.0@e9482589": {
+      "id": "@opam/dune@opam:3.25.0@e9482589",
       "name": "@opam/dune",
-      "version": "opam:3.24.2",
+      "version": "opam:3.25.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/47/472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a",
-          "archive:https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+          "archive:https://opam.ocaml.org/cache/sha256/1d/1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b",
+          "archive:https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
         ],
         "opam": {
           "name": "dune",
-          "version": "3.24.2",
-          "path": "esy.lock/opam/dune.3.24.2"
+          "version": "3.25.0",
+          "path": "esy.lock/opam/dune.3.25.0"
         }
       },
       "overrides": [],
@@ -1696,11 +1696,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1729,20 +1729,20 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/cmdliner@opam:2.1.1@071b019b": {
-      "id": "@opam/cmdliner@opam:2.1.1@071b019b",
+    "@opam/cmdliner@opam:2.1.2@2365ab15": {
+      "id": "@opam/cmdliner@opam:2.1.2@2365ab15",
       "name": "@opam/cmdliner",
-      "version": "opam:2.1.1",
+      "version": "opam:2.1.2",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha512/cd/cdc338ae2e56a72b7c75dae9564c57cca4e1fbfac454aabbf8303fcb612346284aede5984dfde7e8a7a496cc870bbd57ddf28cab3a38667279b31657f85c15dd#sha512:cdc338ae2e56a72b7c75dae9564c57cca4e1fbfac454aabbf8303fcb612346284aede5984dfde7e8a7a496cc870bbd57ddf28cab3a38667279b31657f85c15dd",
-          "archive:https://erratique.ch/software/cmdliner/releases/cmdliner-2.1.1.tbz#sha512:cdc338ae2e56a72b7c75dae9564c57cca4e1fbfac454aabbf8303fcb612346284aede5984dfde7e8a7a496cc870bbd57ddf28cab3a38667279b31657f85c15dd"
+          "archive:https://opam.ocaml.org/cache/sha512/6c/6cc3c116d748d3f97f9a0b2f06ee645df9c09d2042b73d8f8114a5cb030ce99a2149acda6cc0886e0a3f7776152b50f49337fdf5603a387acb2b6a85b8c5bccf#sha512:6cc3c116d748d3f97f9a0b2f06ee645df9c09d2042b73d8f8114a5cb030ce99a2149acda6cc0886e0a3f7776152b50f49337fdf5603a387acb2b6a85b8c5bccf",
+          "archive:https://erratique.ch/software/cmdliner/releases/cmdliner-2.1.2.tbz#sha512:6cc3c116d748d3f97f9a0b2f06ee645df9c09d2042b73d8f8114a5cb030ce99a2149acda6cc0886e0a3f7776152b50f49337fdf5603a387acb2b6a85b8c5bccf"
         ],
         "opam": {
           "name": "cmdliner",
-          "version": "2.1.1",
-          "path": "esy.lock/opam/cmdliner.2.1.1"
+          "version": "2.1.2",
+          "path": "esy.lock/opam/cmdliner.2.1.2"
         }
       },
       "overrides": [],
@@ -1757,29 +1757,29 @@
         [ "windows", "x86_64" ]
       ]
     },
-    "@opam/chrome-trace@opam:3.24.2@cd44885b": {
-      "id": "@opam/chrome-trace@opam:3.24.2@cd44885b",
+    "@opam/chrome-trace@opam:3.25.0@2d8f3b89": {
+      "id": "@opam/chrome-trace@opam:3.25.0@2d8f3b89",
       "name": "@opam/chrome-trace",
-      "version": "opam:3.24.2",
+      "version": "opam:3.25.0",
       "source": {
         "type": "install",
         "source": [
-          "archive:https://opam.ocaml.org/cache/sha256/47/472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a",
-          "archive:https://github.com/ocaml/dune/releases/download/3.24.2/dune-3.24.2.tbz#sha256:472798691b0216daf538709f0f4703b3617ef24ad0866c9096068baaba4d762a"
+          "archive:https://opam.ocaml.org/cache/sha256/1d/1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b",
+          "archive:https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz#sha256:1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
         ],
         "opam": {
           "name": "chrome-trace",
-          "version": "3.24.2",
-          "path": "esy.lock/opam/chrome-trace.3.24.2"
+          "version": "3.25.0",
+          "path": "esy.lock/opam/chrome-trace.3.25.0"
         }
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1806,11 +1806,11 @@
       },
       "overrides": [],
       "dependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2",
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589",
         "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
-        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.24.2@dc9091c2"
+        "ocaml@5.3.0@d41d8cd9", "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1884,15 +1884,15 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/sexplib0@opam:v0.17.0@db8af2c0",
-        "@opam/ocaml_intrinsics_kernel@opam:v0.17.2@c97ac62b",
-        "@opam/dune-configurator@opam:3.24.2@7928eaef",
-        "@opam/dune@opam:3.24.2@dc9091c2", "@esy-ocaml/substs@0.0.1@d41d8cd9"
+        "@opam/ocaml_intrinsics_kernel@opam:v0.17.3@f93275c3",
+        "@opam/dune-configurator@opam:3.25.0@b1d90d01",
+        "@opam/dune@opam:3.25.0@e9482589", "@esy-ocaml/substs@0.0.1@d41d8cd9"
       ],
       "devDependencies": [
         "ocaml@5.3.0@d41d8cd9", "@opam/sexplib0@opam:v0.17.0@db8af2c0",
-        "@opam/ocaml_intrinsics_kernel@opam:v0.17.2@c97ac62b",
-        "@opam/dune-configurator@opam:3.24.2@7928eaef",
-        "@opam/dune@opam:3.24.2@dc9091c2"
+        "@opam/ocaml_intrinsics_kernel@opam:v0.17.3@f93275c3",
+        "@opam/dune-configurator@opam:3.25.0@b1d90d01",
+        "@opam/dune@opam:3.25.0@e9482589"
       ],
       "available": [
         [ "darwin", "x86_64" ],
@@ -1945,8 +1945,8 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9",
-        "@opam/dune-configurator@opam:3.24.2@7928eaef",
-        "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dune-configurator@opam:3.25.0@b1d90d01",
+        "@opam/dune@opam:3.25.0@e9482589",
         "@opam/conf-cmake@github:grain-lang/cmake:esy.json#033cab656dc71a6488b3c1ca6ea45099f794bd03@d41d8cd9"
       ],
       "devDependencies": [],
@@ -1970,14 +1970,14 @@
       "overrides": [],
       "dependencies": [
         "ocaml@5.3.0@d41d8cd9",
-        "@opam/dune-configurator@opam:3.24.2@7928eaef",
-        "@opam/dune@opam:3.24.2@dc9091c2",
+        "@opam/dune-configurator@opam:3.25.0@b1d90d01",
+        "@opam/dune@opam:3.25.0@e9482589",
         "@grain/libbinaryen@133.0.0@d41d8cd9"
       ],
       "devDependencies": [
         "@opam/ocamlformat@opam:0.29.0@966c16ee",
         "@opam/ocaml-lsp-server@opam:1.23.1@453a5cf2",
-        "@opam/js_of_ocaml-compiler@opam:6.4.1@ca572695"
+        "@opam/js_of_ocaml-compiler@opam:6.5.0@bbe5cb22"
       ],
       "installConfig": { "pnp": false },
       "available": [
