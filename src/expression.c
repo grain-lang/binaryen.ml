@@ -770,6 +770,16 @@ caml_binaryen_expression_id_rethrow(value unit) {
   CAMLreturn(Val_int(BinaryenRethrowId()));
 }
 CAMLprim value
+caml_binaryen_expression_id_try_table(value unit) {
+  CAMLparam1(unit);
+  CAMLreturn(Val_int(BinaryenTryTableId()));
+}
+CAMLprim value
+caml_binaryen_expression_id_throw_ref(value unit) {
+  CAMLparam1(unit);
+  CAMLreturn(Val_int(BinaryenThrowRefId()));
+}
+CAMLprim value
 caml_binaryen_expression_id_tuple_make(value unit) {
   CAMLparam1(unit);
   CAMLreturn(Val_int(BinaryenTupleMakeId()));
@@ -2528,6 +2538,218 @@ caml_binaryen_throw_remove_operand_at(value _expr, value _index) {
   BinaryenIndex index = Int_val(_index);
   BinaryenExpressionRef binaryenRetVal = BinaryenThrowRemoveOperandAt(expr, index);
   CAMLreturn(alloc_BinaryenExpressionRef(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table(value _module, value _body, value _catchTags, value _catchDests, value _catchRefs) {
+  CAMLparam5(_module, _body, _catchTags, _catchDests, _catchRefs);
+  BinaryenModuleRef module = BinaryenModuleRef_val(_module);
+  BinaryenExpressionRef body = BinaryenExpressionRef_val(_body);
+  _catchTags = array_of_list(_catchTags);
+  _catchDests = array_of_list(_catchDests);
+  _catchRefs = array_of_list(_catchRefs);
+  int numCatches = array_length(_catchTags);
+  const char* catchTags[numCatches];
+  const char* catchDests[numCatches];
+  bool catchRefs[numCatches];
+  for (int i = 0; i < numCatches; i++) {
+    value tagOpt = Field(_catchTags, i);
+    if (Is_none(tagOpt)) {
+      catchTags[i] = NULL;
+    } else {
+      catchTags[i] = Safe_String_val(Some_val(tagOpt));
+    }
+    catchDests[i] = Safe_String_val(Field(_catchDests, i));
+    catchRefs[i] = Bool_val(Field(_catchRefs, i));
+  }
+  BinaryenExpressionRef exp = BinaryenTryTable(
+    module, body, catchTags, catchDests, catchRefs, numCatches);
+  CAMLreturn(alloc_BinaryenExpressionRef(exp));
+}
+
+CAMLprim value
+caml_binaryen_throw_ref(value _module, value _exnref) {
+  CAMLparam2(_module, _exnref);
+  BinaryenModuleRef module = BinaryenModuleRef_val(_module);
+  BinaryenExpressionRef exnref = BinaryenExpressionRef_val(_exnref);
+  BinaryenExpressionRef exp = BinaryenThrowRef(module, exnref);
+  CAMLreturn(alloc_BinaryenExpressionRef(exp));
+}
+
+CAMLprim value
+caml_binaryen_try_table_get_body(value _expr) {
+  CAMLparam1(_expr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenExpressionRef binaryenRetVal = BinaryenTryTableGetBody(expr);
+  CAMLreturn(alloc_BinaryenExpressionRef(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_set_body(value _expr, value _bodyExpr) {
+  CAMLparam2(_expr, _bodyExpr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenExpressionRef bodyExpr = BinaryenExpressionRef_val(_bodyExpr);
+  BinaryenTryTableSetBody(expr, bodyExpr);
+  CAMLreturn(Val_unit);
+}
+
+CAMLprim value
+caml_binaryen_try_table_get_num_catches(value _expr) {
+  CAMLparam1(_expr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex binaryenRetVal = BinaryenTryTableGetNumCatches(expr);
+  CAMLreturn(Val_int(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_get_catch_tag_at(value _expr, value _index) {
+  CAMLparam2(_expr, _index);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* tag = BinaryenTryTableGetCatchTagAt(expr, index);
+  if (tag == NULL) {
+    CAMLreturn(Val_none);
+  } else {
+    CAMLreturn(caml_alloc_some(caml_copy_string(tag)));
+  }
+}
+
+CAMLprim value
+caml_binaryen_try_table_set_catch_tag_at(value _expr, value _index, value _catchTag, value _sentType) {
+  CAMLparam4(_expr, _index, _catchTag, _sentType);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* catchTag;
+  if (Is_none(_catchTag)) {
+    catchTag = NULL;
+  } else {
+    catchTag = Safe_String_val(Some_val(_catchTag));
+  }
+  BinaryenType sentType = BinaryenType_val(_sentType);
+  BinaryenTryTableSetCatchTagAt(expr, index, catchTag, sentType);
+  CAMLreturn(Val_unit);
+}
+
+CAMLprim value
+caml_binaryen_try_table_get_catch_dest_at(value _expr, value _index) {
+  CAMLparam2(_expr, _index);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* binaryenRetVal = BinaryenTryTableGetCatchDestAt(expr, index);
+  CAMLreturn(caml_copy_string(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_set_catch_dest_at(value _expr, value _index, value _catchDest) {
+  CAMLparam3(_expr, _index, _catchDest);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* catchDest = Safe_String_val(_catchDest);
+  BinaryenTryTableSetCatchDestAt(expr, index, catchDest);
+  CAMLreturn(Val_unit);
+}
+
+CAMLprim value
+caml_binaryen_try_table_is_catch_ref_at(value _expr, value _index) {
+  CAMLparam2(_expr, _index);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  bool binaryenRetVal = BinaryenTryTableIsCatchRefAt(expr, index);
+  CAMLreturn(Val_bool(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_set_catch_ref_at(value _expr, value _index, value _catchRef, value _sentType) {
+  CAMLparam4(_expr, _index, _catchRef, _sentType);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  bool catchRef = Bool_val(_catchRef);
+  BinaryenType sentType = BinaryenType_val(_sentType);
+  BinaryenTryTableSetCatchRefAt(expr, index, catchRef, sentType);
+  CAMLreturn(Val_unit);
+}
+
+CAMLprim value
+caml_binaryen_try_table_append_catch(value _expr, value _catchTag, value _catchDest, value _catchRef, value _sentType) {
+  CAMLparam5(_expr, _catchTag, _catchDest, _catchRef, _sentType);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  const char* catchTag;
+  if (Is_none(_catchTag)) {
+    catchTag = NULL;
+  } else {
+    catchTag = Safe_String_val(Some_val(_catchTag));
+  }
+  const char* catchDest = Safe_String_val(_catchDest);
+  bool catchRef = Bool_val(_catchRef);
+  BinaryenType sentType = BinaryenType_val(_sentType);
+  BinaryenIndex binaryenRetVal = BinaryenTryTableAppendCatch(expr, catchTag, catchDest, catchRef, sentType);
+  CAMLreturn(Val_int(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_insert_catch_at(value _expr, value _index, value _catchTag, value _catchDest, value _catchRef, value _sentType) {
+  CAMLparam5(_expr, _index, _catchTag, _catchDest, _catchRef);
+  CAMLxparam1(_sentType);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* catchTag;
+  if (Is_none(_catchTag)) {
+    catchTag = NULL;
+  } else {
+    catchTag = Safe_String_val(Some_val(_catchTag));
+  }
+  const char* catchDest = Safe_String_val(_catchDest);
+  bool catchRef = Bool_val(_catchRef);
+  BinaryenType sentType = BinaryenType_val(_sentType);
+  BinaryenTryTableInsertCatchAt(expr, index, catchTag, catchDest, catchRef, sentType);
+  CAMLreturn(Val_unit);
+}
+CAMLprim value
+caml_binaryen_try_table_insert_catch_at__bytecode(value * argv) {
+  return caml_binaryen_try_table_insert_catch_at(argv[0], argv[1], argv[2], argv[3], argv[4], argv[5]);
+}
+
+CAMLprim value
+caml_binaryen_try_table_get_sent_type_at(value _expr, value _index) {
+  CAMLparam2(_expr, _index);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  BinaryenType binaryenRetVal = BinaryenTryTableGetSentTypeAt(expr, index);
+  CAMLreturn(alloc_BinaryenType(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_remove_catch_at(value _expr, value _index) {
+  CAMLparam2(_expr, _index);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenIndex index = Int_val(_index);
+  const char* binaryenRetVal = BinaryenTryTableRemoveCatchAt(expr, index);
+  CAMLreturn(caml_copy_string(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_try_table_has_catch_all(value _expr) {
+  CAMLparam1(_expr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  bool binaryenRetVal = BinaryenTryTableHasCatchAll(expr);
+  CAMLreturn(Val_bool(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_throw_ref_get_exnref(value _expr) {
+  CAMLparam1(_expr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenExpressionRef binaryenRetVal = BinaryenThrowRefGetExnref(expr);
+  CAMLreturn(alloc_BinaryenExpressionRef(binaryenRetVal));
+}
+
+CAMLprim value
+caml_binaryen_throw_ref_set_exnref(value _expr, value _exnrefExpr) {
+  CAMLparam2(_expr, _exnrefExpr);
+  BinaryenExpressionRef expr = BinaryenExpressionRef_val(_expr);
+  BinaryenExpressionRef exnrefExpr = BinaryenExpressionRef_val(_exnrefExpr);
+  BinaryenThrowRefSetExnref(expr, exnrefExpr);
+  CAMLreturn(Val_unit);
 }
 
 // Table operations

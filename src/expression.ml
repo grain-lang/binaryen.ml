@@ -49,6 +49,8 @@ type kind =
   | Try
   | Throw
   | Rethrow
+  | TryTable
+  | ThrowRef
   | TupleMake
   | TupleExtract
   | I31New
@@ -276,6 +278,14 @@ external id_rethrow : unit -> int = "caml_binaryen_expression_id_rethrow"
 
 let id_rethrow = id_rethrow ()
 
+external id_try_table : unit -> int = "caml_binaryen_expression_id_try_table"
+
+let id_try_table = id_try_table ()
+
+external id_throw_ref : unit -> int = "caml_binaryen_expression_id_throw_ref"
+
+let id_throw_ref = id_throw_ref ()
+
 external id_tuple_make : unit -> int = "caml_binaryen_expression_id_tuple_make"
 
 let id_tuple_make = id_tuple_make ()
@@ -392,6 +402,8 @@ let get_kind expr =
   | n when n = id_try -> Try
   | n when n = id_throw -> Throw
   | n when n = id_rethrow -> Rethrow
+  | n when n = id_try_table -> TryTable
+  | n when n = id_throw_ref -> ThrowRef
   | n when n = id_tuple_make -> TupleMake
   | n when n = id_tuple_extract -> TupleExtract
   | n when n = id_ref_i31 -> I31New
@@ -943,7 +955,7 @@ module String = struct
   (** Module, value *)
 end
 
-(** Bindings for `try_table` instruction. *)
+(** Bindings for `try` instruction. *)
 module Try = struct
   external make :
     Module.t ->
@@ -1059,6 +1071,85 @@ module Throw = struct
   external remove_operand_at : t -> int -> t
     = "caml_binaryen_throw_remove_operand_at"
   (** expr, index *)
+end
+
+module Try_table = struct
+  external make :
+    Module.t -> t -> string option list -> string list -> bool list -> t
+    = "caml_binaryen_try_table"
+  (** Module, body, catch tags, catch destinations, catch refs *)
+
+  let make wasm_mod body catches =
+    let catch_tags = List.map (fun (t, _, _) -> t) catches in
+    let catch_dests = List.map (fun (_, d, _) -> d) catches in
+    let catch_refs = List.map (fun (_, _, r) -> r) catches in
+    make wasm_mod body catch_tags catch_dests catch_refs
+
+  external get_body : t -> t = "caml_binaryen_try_table_get_body"
+  (** expr *)
+
+  external set_body : t -> t -> unit = "caml_binaryen_try_table_set_body"
+  (** expr, bodyExpr *)
+
+  external get_num_catches : t -> int
+    = "caml_binaryen_try_table_get_num_catches"
+  (** expr *)
+
+  external get_catch_tag_at : t -> int -> string option
+    = "caml_binaryen_try_table_get_catch_tag_at"
+  (** expr, index *)
+
+  external set_catch_tag_at : t -> int -> string option -> Type.t -> unit
+    = "caml_binaryen_try_table_set_catch_tag_at"
+  (** expr, index, catchTag, sentType *)
+
+  external get_catch_dest_at : t -> int -> string
+    = "caml_binaryen_try_table_get_catch_dest_at"
+  (** expr, index *)
+
+  external set_catch_dest_at : t -> int -> string -> unit
+    = "caml_binaryen_try_table_set_catch_dest_at"
+  (** expr, index, catchDest *)
+
+  external is_catch_ref_at : t -> int -> bool
+    = "caml_binaryen_try_table_is_catch_ref_at"
+  (** expr, index *)
+
+  external set_catch_ref_at : t -> int -> bool -> Type.t -> unit
+    = "caml_binaryen_try_table_set_catch_ref_at"
+  (** expr, index, catchRef, sentType *)
+
+  external get_sent_type_at : t -> int -> Type.t
+    = "caml_binaryen_try_table_get_sent_type_at"
+  (** expr, index *)
+
+  external append_catch : t -> string option -> string -> bool -> Type.t -> int
+    = "caml_binaryen_try_table_append_catch"
+  (** expr, catchTag, catchDest, catchRef, sentType *)
+
+  external insert_catch_at :
+    t -> int -> string option -> string -> bool -> Type.t -> unit
+    = "caml_binaryen_try_table_insert_catch_at__bytecode"
+      "caml_binaryen_try_table_insert_catch_at"
+  (** expr, index, catchTag, catchDest, catchRef, sentType *)
+
+  external remove_catch_at : t -> int -> string
+    = "caml_binaryen_try_table_remove_catch_at"
+  (** expr, index *)
+
+  external has_catch_all : t -> bool = "caml_binaryen_try_table_has_catch_all"
+  (** expr *)
+end
+
+module Throw_ref = struct
+  external make : Module.t -> t -> t = "caml_binaryen_throw_ref"
+  (** Module, exnref *)
+
+  external get_exnref : t -> t = "caml_binaryen_throw_ref_get_exnref"
+  (** expr *)
+
+  external set_exnref : t -> t -> unit = "caml_binaryen_throw_ref_set_exnref"
+  (** expr, exnrefExpr *)
 end
 
 module Table = struct
