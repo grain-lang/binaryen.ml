@@ -151,20 +151,16 @@
       )
      )
      (catch $foo
-      (block $tc1blk2 (result i32)
-       (drop
-        (pop i32)
-       )
-       (i32.const 2)
+      (drop
+       (pop i32)
       )
+      (i32.const 2)
      )
      (catch $bar
-      (block $tc1blk3 (result i32)
-       (drop
-        (pop i32)
-       )
-       (i32.const 3)
+      (drop
+       (pop i32)
       )
+      (i32.const 3)
      )
     )
    )
@@ -175,17 +171,13 @@
      )
     )
     (catch $foo
-     (block $tc2blk2
-      (drop
-       (pop i32)
-      )
+     (drop
+      (pop i32)
      )
     )
     (catch $bar
-     (block $tc2blk3
-      (drop
-       (pop i32)
-      )
+     (drop
+      (pop i32)
      )
     )
    )
@@ -195,12 +187,10 @@
       (i32.const 1)
      )
      (catch $foo
-      (block $tc3blk2 (result i32)
-       (drop
-        (pop i32)
-       )
-       (i32.const 2)
+      (drop
+       (pop i32)
       )
+      (i32.const 2)
      )
      (catch_all
       (i32.const 3)
@@ -549,7 +539,6 @@
  (type $type_2 (func (param i32 i32) (result i32)))
  (type $type_4 (func (param anyref) (result i32)))
  (type $type_5 (func (param anyref) (result anyref anyref)))
- (type $type_8 (func (result anyref anyref)))
  (import "future-wasi" "write" (func $fimport$0 (type $type_1) (param anyref i32 i32) (result i32)))
  (memory $0 1)
  (data $0 (i32.const 0) "hello")
