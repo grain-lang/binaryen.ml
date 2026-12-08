@@ -45,10 +45,10 @@ build: [
 dev-repo: "git+https://github.com/ocurrent/ocaml-version.git"
 url {
   src:
-    "https://github.com/ocurrent/ocaml-version/releases/download/v4.1.4/ocaml-version-4.1.4.tbz"
+    "https://github.com/ocurrent/ocaml-version/releases/download/v4.1.6/ocaml-version-4.1.6.tbz"
   checksum: [
-    "md5=16b2f5a111525588fc52655baf9c3d38"
-    "sha512=646b021765fb078e65b0f373de9f1f2ca076f60995b6d137ba61ae0828905f9ffd4a81fe331ace3bc63d20d6a433bbd5f55a4f87d6e324f0985924113c59274f"
+    "md5=9771c76b10fc1506ba4f0dcc81c118f7"
+    "sha512=173b4cb9ba4ce1999c5d36e720f6df01c2eb8c3e724f4fa8536566049f447627e42a69dedb38468a2036b5e77eb98597ccfc77dc9d9077d2ed6cb58148cc3ae2"
   ]
 }
 x-maintenance-intent: ["(latest)"]
