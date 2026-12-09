@@ -11,19 +11,19 @@ concurrency:
 
 jobs:
   build:
-    name: Build and test (${{ matrix.platform }})
-    runs-on: ${{ matrix.runner }}
+    name: Build and test (${{ matrix.platform.name }}, OCaml ${{ matrix.ocaml-compiler }})
+    runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 90
 
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: linux-x64
+        platform:
+          - name: linux-x64
             runner: blacksmith-4vcpu-ubuntu-2604
-          - platform: mac-arm64
+          - name: mac-arm64
             runner: blacksmith-6vcpu-macos-26
-          - platform: win-x64
+          - name: win-x64
             runner: blacksmith-8vcpu-windows-2025
         ocaml-compiler: [5.3.0]
 
