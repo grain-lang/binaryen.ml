@@ -92,3 +92,9 @@ This will take a while. Once it's done, you can run the tests:
 ```bash
 esy test
 ```
+
+## Sponsors
+
+### Blacksmith
+
+[![Blacksmith logo](./.github/blacksmith-logo-white-on-black.svg)](https://blacksmith.sh/)
