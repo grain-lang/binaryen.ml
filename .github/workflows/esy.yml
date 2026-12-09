@@ -14,14 +14,20 @@ env:
 
 jobs:
   build:
-    name: Build and test
-    runs-on: ${{ matrix.os }}
+    name: Build and test ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
 
     strategy:
       fail-fast: false
       matrix:
-        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-8vcpu-windows-2025]
+        include:
+          - platform: Ubuntu
+            runner: blacksmith-4vcpu-ubuntu-2604
+          - platform: macOS
+            runner: blacksmith-6vcpu-macos-26
+          - platform: Windows
+            runner: blacksmith-8vcpu-windows-2025
 
     steps:
       - name: Setup node.js
