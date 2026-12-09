@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-4vcpu-windows-2025]
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-8vcpu-windows-2025]
 
     steps:
       - name: Setup node.js
@@ -37,7 +37,7 @@ jobs:
           npm i -g shx
 
       - name: Checkout project
-        uses: useblacksmith/checkout@v1
+        uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
         with:
           submodules: "recursive"
 
