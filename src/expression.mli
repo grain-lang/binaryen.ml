@@ -49,6 +49,8 @@ type kind =
   | Try
   | Throw
   | Rethrow
+  | TryTable
+  | ThrowRef
   | TupleMake
   | TupleExtract
   | I31New
@@ -512,6 +514,65 @@ module Throw : sig
 
   val remove_operand_at : t -> int -> t
   (** expr, index *)
+end
+
+module Try_table : sig
+  val make : Module.t -> t -> (string option * string * bool) list -> t
+  (** Module, body, catch clauses *)
+
+  val get_body : t -> t
+  (** expr *)
+
+  val set_body : t -> t -> unit
+  (** expr, bodyExpr *)
+
+  val get_num_catches : t -> int
+  (** expr *)
+
+  val get_catch_tag_at : t -> int -> string option
+  (** expr, index *)
+
+  val set_catch_tag_at : t -> int -> string option -> Type.t -> unit
+  (** expr, index, catchTag, sentType *)
+
+  val get_catch_dest_at : t -> int -> string
+  (** expr, index *)
+
+  val set_catch_dest_at : t -> int -> string -> unit
+  (** expr, index, catchDest *)
+
+  val is_catch_ref_at : t -> int -> bool
+  (** expr, index *)
+
+  val set_catch_ref_at : t -> int -> bool -> Type.t -> unit
+  (** expr, index, catchRef, sentType *)
+
+  val get_sent_type_at : t -> int -> Type.t
+  (** expr, index *)
+
+  val append_catch : t -> string option -> string -> bool -> Type.t -> int
+  (** expr, catchTag, catchDest, catchRef, sentType *)
+
+  val insert_catch_at :
+    t -> int -> string option -> string -> bool -> Type.t -> unit
+  (** expr, index, catchTag, catchDest, catchRef, sentType *)
+
+  val remove_catch_at : t -> int -> string
+  (** expr, index *)
+
+  val has_catch_all : t -> bool
+  (** expr *)
+end
+
+module Throw_ref : sig
+  val make : Module.t -> t -> t
+  (** Module, exnref *)
+
+  val get_exnref : t -> t
+  (** expr *)
+
+  val set_exnref : t -> t -> unit
+  (** expr, exnrefExpr *)
 end
 
 module Table : sig
