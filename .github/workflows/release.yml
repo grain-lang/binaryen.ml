@@ -41,7 +41,7 @@ jobs:
           pipx install git-archive-all
 
       - name: Checkout code
-        uses: useblacksmith/checkout@v1 # v7.0.1
+        uses: useblacksmith/checkout@v1
         with:
           submodules: "recursive"
 
