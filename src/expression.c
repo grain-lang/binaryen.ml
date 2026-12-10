@@ -388,7 +388,7 @@ caml_binaryen_simd_extract(value _module, value _op, value _vec, value _index) {
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
   BinaryenOp op = BinaryenOp_val(_op);
   BinaryenExpressionRef vec = BinaryenExpressionRef_val(_vec);
-  int index = Int_val(_index);
+  uint8_t index = Int_val(_index);
   BinaryenExpressionRef exp = BinaryenSIMDExtract(module, op, vec, index);
   CAMLreturn(alloc_BinaryenExpressionRef(exp));
 }
@@ -399,7 +399,7 @@ caml_binaryen_simd_replace(value _module, value _op, value _vec, value _index, v
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
   BinaryenOp op = BinaryenOp_val(_op);
   BinaryenExpressionRef vec = BinaryenExpressionRef_val(_vec);
-  int index = Int_val(_index);
+  uint8_t index = Int_val(_index);
   BinaryenExpressionRef val = BinaryenExpressionRef_val(_val);
   BinaryenExpressionRef exp = BinaryenSIMDReplace(module, op, vec, index, val);
   CAMLreturn(alloc_BinaryenExpressionRef(exp));
@@ -448,8 +448,8 @@ caml_binaryen_simd_load(value _module, value _op, value _offset, value _align, v
   CAMLxparam1(_memoryName);
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
   BinaryenOp op = BinaryenOp_val(_op);
-  int offset = Int_val(_offset);
-  int align = Int_val(_align);
+  uint32_t offset = Int_val(_offset);
+  uint32_t align = Int_val(_align);
   BinaryenExpressionRef ptr = BinaryenExpressionRef_val(_ptr);
   char* memoryName = Safe_String_val(_memoryName);
   BinaryenExpressionRef exp = BinaryenSIMDLoad(module, op, offset, align, ptr, memoryName);
@@ -466,9 +466,9 @@ caml_binaryen_simd_load_store_lane(value _module, value _op, value _offset, valu
   CAMLxparam3(_ptr, _vec, _memoryName);
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
   BinaryenOp op = BinaryenOp_val(_op);
-  int offset = Int_val(_offset);
-  int align = Int_val(_align);
-  int index = Int_val(_index);
+  uint32_t offset = Int_val(_offset);
+  uint32_t align = Int_val(_align);
+  uint8_t index = Int_val(_index);
   BinaryenExpressionRef ptr = BinaryenExpressionRef_val(_ptr);
   BinaryenExpressionRef vec = BinaryenExpressionRef_val(_vec);
   char* memoryName = Safe_String_val(_memoryName);
