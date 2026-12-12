@@ -76,7 +76,7 @@ val copy : t -> Module.t -> t
 (* Expression operations *)
 
 module Block : sig
-  val make : ?return_type:Type.t -> Module.t -> string -> t list -> t
+  val make : ?return_type:Type.t -> Module.t -> string option -> t list -> t
   val get_name : t -> string option
   val set_name : t -> string -> unit
   val get_num_children : t -> int

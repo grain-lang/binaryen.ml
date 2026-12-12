@@ -24,7 +24,12 @@ CAMLprim value
 caml_binaryen_block(value _module, value _name, value _children, value _ty) {
   CAMLparam4(_module, _name, _children, _ty);
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
-  char* name = Safe_String_val(_name);
+  char *name;
+  if (Is_none(_name)) {
+    name = NULL;
+  } else {
+    name = Safe_String_val(Some_val(_name));
+  }
   _children = array_of_list(_children);
   int childLen = array_length(_children);
   BinaryenExpressionRef children[childLen];
@@ -2095,7 +2100,7 @@ CAMLprim value
 caml_binaryen_ref_null(value _module, value _ty) {
   CAMLparam2(_module, _ty);
   BinaryenModuleRef module = BinaryenModuleRef_val(_module);
-  BinaryenType ty = BinaryenType_val(_ty);
+  BinaryenHeapType ty = BinaryenHeapType_val(_ty);
   BinaryenExpressionRef exp = BinaryenRefNull(module, ty);
   CAMLreturn(alloc_BinaryenExpressionRef(exp));
 }

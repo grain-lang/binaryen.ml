@@ -144,7 +144,7 @@ let _ = assert (Expression.If.get_if_false if_ = None)
 let v128 v = Expression.Const.make wasm_mod (Literal.vec128 v)
 
 let simd =
-  Expression.Block.make wasm_mod "simd"
+  Expression.Block.make wasm_mod (Some "simd")
     [
       Expression.Drop.make wasm_mod (v128 (0l, 0l, 0l, 0l));
       Expression.Drop.make wasm_mod
@@ -193,7 +193,7 @@ let simd =
     ]
 
 let add =
-  Expression.Block.make wasm_mod ~return_type:Type.int32 "add"
+  Expression.Block.make wasm_mod ~return_type:Type.int32 (Some "add")
     [ simd; if_; bin ]
 
 let _ = assert (Expression.Block.get_name add = Some "add")
@@ -212,7 +212,7 @@ let call_adder =
 
 let start =
   Function.add_function wasm_mod "start" Type.none Type.none [||]
-    (Expression.Block.make wasm_mod ~return_type:Type.none "start"
+    (Expression.Block.make wasm_mod ~return_type:Type.none (Some "start")
        [
          Expression.Memory_init.make wasm_mod "world"
            (Expression.Const.make wasm_mod (Literal.int32 2048l))
@@ -372,14 +372,14 @@ let try_catch_1 =
   Expression.Try.make wasm_mod (Some "tc1") body
     [
       ( "foo",
-        Expression.Block.make wasm_mod "tc1blk2"
+        Expression.Block.make wasm_mod None
           [
             Expression.Drop.make wasm_mod
               (Expression.Pop.make wasm_mod Type.int32);
             Expression.Const.make wasm_mod (Literal.int32 2l);
           ] );
       ( "bar",
-        Expression.Block.make wasm_mod "tc1blk3"
+        Expression.Block.make wasm_mod None
           [
             Expression.Drop.make wasm_mod
               (Expression.Pop.make wasm_mod Type.int32);
@@ -407,13 +407,13 @@ let try_catch_2 =
        [ Expression.Const.make wasm_mod (Literal.int32 1l) ])
     [
       ( "foo",
-        Expression.Block.make wasm_mod "tc2blk2"
+        Expression.Block.make wasm_mod None
           [
             Expression.Drop.make wasm_mod
               (Expression.Pop.make wasm_mod Type.int32);
           ] );
       ( "bar",
-        Expression.Block.make wasm_mod "tc2blk3"
+        Expression.Block.make wasm_mod None
           [
             Expression.Drop.make wasm_mod
               (Expression.Pop.make wasm_mod Type.int32);
@@ -429,7 +429,7 @@ let try_catch_all_1 =
     (Expression.Const.make wasm_mod (Literal.int32 1l))
     [
       ( "foo",
-        Expression.Block.make wasm_mod "tc3blk2"
+        Expression.Block.make wasm_mod None
           [
             Expression.Drop.make wasm_mod
               (Expression.Pop.make wasm_mod Type.int32);
@@ -439,7 +439,7 @@ let try_catch_all_1 =
     (Some (Expression.Const.make wasm_mod (Literal.int32 3l)))
 
 let try_table_block =
-  Expression.Block.make wasm_mod "tt_catch_dest"
+  Expression.Block.make wasm_mod (Some "tt_catch_dest")
     [
       Expression.Try_table.make wasm_mod
         (Expression.Throw.make wasm_mod "foo"
@@ -539,7 +539,7 @@ let _ =
 (* Create a function with try *)
 let _ =
   Function.add_function wasm_mod "try" Type.none Type.none [||]
-    (Expression.Block.make wasm_mod "blk"
+    (Expression.Block.make wasm_mod (Some "blk")
        [
          Expression.Drop.make wasm_mod try_catch_1;
          try_catch_2;
@@ -548,7 +548,7 @@ let _ =
 
 let _ =
   Function.add_function wasm_mod "try_table" Type.none Type.none [||]
-    (Expression.Block.make wasm_mod "tt_blk"
+    (Expression.Block.make wasm_mod (Some "tt_blk")
        [ try_table_block; throw_ref_null ])
 
 let _ = Export.add_function_export wasm_mod "hello" "hello"
@@ -602,7 +602,7 @@ let _ =
       Type.from_heap_type array_u8_type false;
       Type.from_heap_type list_type false;
     |]
-    (Expression.Block.make wasm_mod "gc_block"
+    (Expression.Block.make wasm_mod (Some "gc_block")
        [
          Expression.Local_set.make wasm_mod 1
            (Expression.Array.new_fixed wasm_mod array_u8_type

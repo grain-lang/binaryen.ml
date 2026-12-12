@@ -431,7 +431,7 @@ external copy : t -> Module.t -> t = "caml_binaryen_expression_copy"
 (** Expression manipulation *)
 
 module Block = struct
-  external make : Module.t -> string -> t list -> Type.t -> t
+  external make : Module.t -> string option -> t list -> Type.t -> t
     = "caml_binaryen_block"
   (** Module, block name, expression list. *)
 

@@ -43,6 +43,9 @@ let cfp = "cfp"
 (** propagate constant struct field values, using ref.test *)
 let cfp_reftest = "cfp-reftest"
 
+(** convert constant array.new_fixed to array.new_data when it is smaller *)
+let constant_arrays_to_data = "constant-arrays-to-data"
+
 (** finds and uses mathematical constraints on locals *)
 let constraint_analysis = "constraint-analysis"
 
@@ -200,6 +203,9 @@ let make_shared_objects = "make-shared-objects"
 (** mark js called functions (using configureAll) as doing so *)
 let mark_js_called = "mark-js-called"
 
+(** mark functions that do not return, enabling later opts *)
+let mark_noreturn = "mark-noreturn"
+
 (** lower loads and stores to a 64-bit memory to instead use a 32-bit one *)
 let memory64_lowering = "memory64-lowering"
 
@@ -247,6 +253,9 @@ let monomorphize = "monomorphize"
 (** creates specialized versions of functions (even if unhelpful) *)
 let monomorphize_always = "monomorphize-always"
 
+(** cleanly separate multiple heap allocations to a single local *)
+let multi_heap2local = "multi-heap2local"
+
 (** combines multiple memories into a single memory *)
 let multi_memory_lowering = "multi-memory-lowering"
 
@@ -290,11 +299,11 @@ let optimize_casts = "optimize-casts"
 (** optimizes instruction combinations *)
 let optimize_instructions = "optimize-instructions"
 
+(** optimizes calls to binaryen.noreturn functions *)
+let optimize_noreturn = "optimize-noreturn"
+
 (** pick load signs based on their uses *)
 let pick_load_signs = "pick-load-signs"
-
-(** Tranform Binaryen IR into Poppy IR *)
-let poppify = "poppify"
 
 (** miscellaneous optimizations for Emscripten-generated code *)
 let post_emscripten = "post-emscripten"
@@ -336,6 +345,10 @@ let symbolmap = "symbolmap"
 (** removes operations incompatible with js *)
 let remove_non_js_ops = "remove-non-js-ops"
 
+(** make private function params, locals, struct fields, tags, and globals
+    nullable, inserting ref.as_non_null where demanded *)
+let relax_nullability = "relax-nullability"
+
 (** replaces relaxed SIMD instructions with unreachable *)
 let remove_relaxed_simd = "remove-relaxed-simd"
 
@@ -345,7 +358,7 @@ let remove_empty_function_exports = "remove-empty-function-exports"
 (** removes exports using a wildcard *)
 let remove_exports = "remove-exports"
 
-(** removes imports and replaces them with nops *)
+(** removes imports using a wildcard and replaces them with nops *)
 let remove_imports = "remove-imports"
 
 (** removes memory initialization *)
@@ -486,6 +499,10 @@ let strip_debug = "strip-debug"
 (** strip dwarf debug info *)
 let strip_dwarf = "strip-dwarf"
 
+(** remove casts on values flowing into slots whose declared type the uncast
+    value already satisfies *)
+let strip_refining_casts = "strip-refining-casts"
+
 (** strip the wasm producers section *)
 let strip_producers = "strip-producers"
 
@@ -506,6 +523,9 @@ let tuple_optimization = "tuple-optimization"
 
 (** mark all leaf types as final *)
 let type_finalizing = "type-finalizing"
+
+(** generalize types *)
+let type_generalizing = "type-generalizing"
 
 (** merge types to their supertypes where possible *)
 let type_merging = "type-merging"

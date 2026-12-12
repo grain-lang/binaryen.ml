@@ -43,6 +43,9 @@ val cfp : t
 val cfp_reftest : t
 (** propagate constant struct field values, using ref.test *)
 
+val constant_arrays_to_data : t
+(** convert constant array.new_fixed to array.new_data when it is smaller *)
+
 val constraint_analysis : t
 (** finds and uses mathematical constraints on locals *)
 
@@ -197,6 +200,9 @@ val make_shared_objects : t
 val mark_js_called : t
 (** mark js called functions (using configureAll) as doing so *)
 
+val mark_noreturn : t
+(** mark functions that do not return, enabling later opts *)
+
 val memory64_lowering : t
 (** lower loads and stores to a 64-bit memory to instead use a 32-bit one *)
 
@@ -243,6 +249,9 @@ val monomorphize : t
 val monomorphize_always : t
 (** creates specialized versions of functions (even if unhelpful) *)
 
+val multi_heap2local : t
+(** cleanly separate multiple heap allocations to a single local *)
+
 val multi_memory_lowering : t
 (** combines multiple memories into a single memory *)
 
@@ -285,11 +294,11 @@ val optimize_casts : t
 val optimize_instructions : t
 (** optimizes instruction combinations *)
 
+val optimize_noreturn : t
+(** optimizes calls to binaryen.noreturn functions *)
+
 val pick_load_signs : t
 (** pick load signs based on their uses *)
-
-val poppify : t
-(** Transform Binaryen IR into Poppy IR *)
 
 val post_emscripten : t
 (** miscellaneous optimizations for Emscripten-generated code *)
@@ -331,6 +340,10 @@ val symbolmap : t
 val remove_non_js_ops : t
 (** removes operations incompatible with js *)
 
+val relax_nullability : t
+(** make private function params, locals, struct fields, tags, and globals
+    nullable, inserting ref.as_non_null where demanded *)
+
 val remove_relaxed_simd : t
 (** replaces relaxed SIMD instructions with unreachable *)
 
@@ -341,7 +354,7 @@ val remove_exports : t
 (** removes exports using a wildcard *)
 
 val remove_imports : t
-(** removes imports and replaces them with nops *)
+(** removes imports using a wildcard and replaces them with nops *)
 
 val remove_memory_init : t
 (** removes memory initialization *)
@@ -478,6 +491,10 @@ val strip_debug : t
 val strip_dwarf : t
 (** strip dwarf debug info *)
 
+val strip_refining_casts : t
+(** remove casts on values flowing into slots whose declared type the uncast
+    value already satisfies *)
+
 val strip_producers : t
 (** strip the wasm producers section *)
 
@@ -498,6 +515,9 @@ val tuple_optimization : t
 
 val type_finalizing : t
 (** mark all leaf types as final *)
+
+val type_generalizing : t
+(** generalize types *)
 
 val type_merging : t
 (** merge types to their supertypes where possible *)

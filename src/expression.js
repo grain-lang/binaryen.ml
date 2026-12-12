@@ -23,7 +23,7 @@ function caml_binaryen_null_expression() {
 //Requires: caml_list_to_js_array
 function caml_binaryen_block(wasm_mod, name, children, return_type) {
   return wasm_mod.block(
-    caml_jsstring_of_string(name),
+    name ? caml_jsstring_of_string(name[1]) : null,
     caml_list_to_js_array(children),
     return_type
   );
@@ -1972,7 +1972,11 @@ function caml_binaryen_struct_new(wasm_mod, operands, type) {
 //Provides: caml_binaryen_struct_get
 //Requires: caml_js_from_bool
 function caml_binaryen_struct_get(wasm_mod, index, ref, type, signed) {
-  return wasm_mod.struct.get(index, ref, type, caml_js_from_bool(signed));
+  if (caml_js_from_bool(signed)) {
+    return wasm_mod.struct.get_s(index, ref, type);
+  } else {
+    return wasm_mod.struct.get_u(index, ref, type);
+  }
 }
 
 //Provides: caml_binaryen_struct_set
@@ -2018,7 +2022,11 @@ function caml_binaryen_array_new_fixed(wasm_mod, type, values) {
 //Provides: caml_binaryen_array_get
 //Requires: caml_js_from_bool
 function caml_binaryen_array_get(wasm_mod, ref, index, type, signed) {
-  return wasm_mod.array.get(ref, index, type, caml_js_from_bool(signed));
+  if (caml_js_from_bool(signed)) {
+    return wasm_mod.array.get_s(ref, index, type);
+  } else {
+    return wasm_mod.array.get_u(ref, index, type);
+  }
 }
 
 //Provides: caml_binaryen_array_set
