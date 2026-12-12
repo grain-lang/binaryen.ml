@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.44.0](https://github.com/grain-lang/binaryen.ml/compare/v0.43.0...v0.44.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* Upgrade to Binaryen v134 ([#305](https://github.com/grain-lang/binaryen.ml/issues/305))
+* drop support for ocaml 4 ([#285](https://github.com/grain-lang/binaryen.ml/issues/285))
+
+### Features
+
+* Add bindings for `try_table`, `throw_ref`, and `exnref` ([#303](https://github.com/grain-lang/binaryen.ml/issues/303)) ([4ea025c](https://github.com/grain-lang/binaryen.ml/commit/4ea025c13f1c59077cb7960a8cb34a00f93dedc0))
+* **ci:** Timeout long running actions ([#302](https://github.com/grain-lang/binaryen.ml/issues/302)) ([c02e949](https://github.com/grain-lang/binaryen.ml/commit/c02e949e868b3caa67686e30b6d3141e89f5e5be))
+* drop support for ocaml 4 ([#285](https://github.com/grain-lang/binaryen.ml/issues/285)) ([df44e6d](https://github.com/grain-lang/binaryen.ml/commit/df44e6d319a9cd8d879c74515d819b214488ebc8))
+* Migrate workflows to Blacksmith runners ([#308](https://github.com/grain-lang/binaryen.ml/issues/308)) ([3212e72](https://github.com/grain-lang/binaryen.ml/commit/3212e723d1596ca8a77c14f18035752ca94619be))
+* Upgrade to Binaryen v134 ([#305](https://github.com/grain-lang/binaryen.ml/issues/305)) ([f74c649](https://github.com/grain-lang/binaryen.ml/commit/f74c6491b342d8caba416c3953dda9eff20a4903))
+
 ## [0.43.0](https://github.com/grain-lang/binaryen.ml/compare/v0.42.0...v0.43.0) (2026-10-16)
 
 
