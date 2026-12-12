@@ -407,6 +407,10 @@ function caml_binaryen_const(wasm_mod, lit) {
     );
   }
 
+  if (lit.type === "vec128") {
+    return wasm_mod.v128.const(lit.value);
+  }
+
   caml_failwith("invalid Literal for Binaryen.Const.make");
 }
 
@@ -464,6 +468,139 @@ function caml_binaryen_nop(wasm_mod) {
 //Provides: caml_binaryen_unreachable
 function caml_binaryen_unreachable(wasm_mod) {
   return wasm_mod.unreachable();
+}
+
+//Provides: caml_binaryen_simd_extract
+//Requires: Binaryen
+function caml_binaryen_simd_extract(wasm_mod, op, vec, index) {
+  return Binaryen._BinaryenSIMDExtract(wasm_mod, op, vec, index);
+}
+
+//Provides: caml_binaryen_simd_replace
+//Requires: Binaryen
+function caml_binaryen_simd_replace(wasm_mod, op, vec, index, value) {
+  return Binaryen._BinaryenSIMDReplace(wasm_mod, op, vec, index, value);
+}
+
+//Provides: caml_binaryen_simd_shuffle
+//Requires: caml_js_from_array
+function caml_binaryen_simd_shuffle(wasm_mod, left, right, mask) {
+  return wasm_mod.i8x16.shuffle(left, right, caml_js_from_array(mask));
+}
+
+//Provides: caml_binaryen_simd_ternary
+//Requires: Binaryen
+function caml_binaryen_simd_ternary(wasm_mod, op, a, b, c) {
+  return Binaryen._BinaryenSIMDTernary(wasm_mod, op, a, b, c);
+}
+
+//Provides: caml_binaryen_simd_shift
+//Requires: Binaryen
+function caml_binaryen_simd_shift(wasm_mod, op, vec, shift) {
+  return Binaryen._BinaryenSIMDShift(wasm_mod, op, vec, shift);
+}
+
+//Provides: caml_binaryen_simd_load
+//Requires: Binaryen
+//Requires: caml_jsstring_of_string
+//Requires: caml_failwith
+function caml_binaryen_simd_load(wasm_mod, op, offset, align, ptr, memoryName) {
+  var name = caml_jsstring_of_string(memoryName);
+  var Operations = Binaryen.Operations;
+
+  switch (op) {
+    case Operations.Load8SplatVec128:
+      return wasm_mod.v128.load8_splat(offset, align, ptr, name);
+    case Operations.Load16SplatVec128:
+      return wasm_mod.v128.load16_splat(offset, align, ptr, name);
+    case Operations.Load32SplatVec128:
+      return wasm_mod.v128.load32_splat(offset, align, ptr, name);
+    case Operations.Load64SplatVec128:
+      return wasm_mod.v128.load64_splat(offset, align, ptr, name);
+    case Operations.Load8x8SVec128:
+      return wasm_mod.v128.load8x8_s(offset, align, ptr, name);
+    case Operations.Load8x8UVec128:
+      return wasm_mod.v128.load8x8_u(offset, align, ptr, name);
+    case Operations.Load16x4SVec128:
+      return wasm_mod.v128.load16x4_s(offset, align, ptr, name);
+    case Operations.Load16x4UVec128:
+      return wasm_mod.v128.load16x4_u(offset, align, ptr, name);
+    case Operations.Load32x2SVec128:
+      return wasm_mod.v128.load32x2_s(offset, align, ptr, name);
+    case Operations.Load32x2UVec128:
+      return wasm_mod.v128.load32x2_u(offset, align, ptr, name);
+    case Operations.Load32ZeroVec128:
+      return wasm_mod.v128.load32_zero(offset, align, ptr, name);
+    case Operations.Load64ZeroVec128:
+      return wasm_mod.v128.load64_zero(offset, align, ptr, name);
+  }
+
+  caml_failwith("invalid op for Binaryen.SIMD_load.make");
+}
+//Provides: caml_binaryen_simd_load__bytecode
+//Requires: caml_binaryen_simd_load
+function caml_binaryen_simd_load__bytecode() {
+  return caml_binaryen_simd_load(
+    arguments[0],
+    arguments[1],
+    arguments[2],
+    arguments[3],
+    arguments[4],
+    arguments[5]
+  );
+}
+
+//Provides: caml_binaryen_simd_load_store_lane
+//Requires: Binaryen
+//Requires: caml_jsstring_of_string
+//Requires: caml_failwith
+function caml_binaryen_simd_load_store_lane(
+  wasm_mod,
+  op,
+  offset,
+  align,
+  index,
+  ptr,
+  vec,
+  memoryName
+) {
+  var name = caml_jsstring_of_string(memoryName);
+  var Operations = Binaryen.Operations;
+
+  switch (op) {
+    case Operations.Load8LaneVec128:
+      return wasm_mod.v128.load8_lane(offset, align, index, ptr, vec, name);
+    case Operations.Load16LaneVec128:
+      return wasm_mod.v128.load16_lane(offset, align, index, ptr, vec, name);
+    case Operations.Load32LaneVec128:
+      return wasm_mod.v128.load32_lane(offset, align, index, ptr, vec, name);
+    case Operations.Load64LaneVec128:
+      return wasm_mod.v128.load64_lane(offset, align, index, ptr, vec, name);
+    case Operations.Store8LaneVec128:
+      return wasm_mod.v128.store8_lane(offset, align, index, ptr, vec, name);
+    case Operations.Store16LaneVec128:
+      return wasm_mod.v128.store16_lane(offset, align, index, ptr, vec, name);
+    case Operations.Store32LaneVec128:
+      return wasm_mod.v128.store32_lane(offset, align, index, ptr, vec, name);
+    case Operations.Store64LaneVec128:
+      return wasm_mod.v128.store64_lane(offset, align, index, ptr, vec, name);
+  }
+
+  caml_failwith("invalid op for Binaryen.SIMD_load_store_lane.make");
+}
+//Provides: caml_binaryen_simd_load_store_lane__bytecode
+//Requires: caml_binaryen_simd_load_store_lane
+function caml_binaryen_simd_load_store_lane__bytecode() {
+  return caml_binaryen_simd_load_store_lane(
+    arguments[0],
+    arguments[1],
+    arguments[2],
+    arguments[3],
+    arguments[4],
+    arguments[5],
+    arguments[6],
+    arguments[7]
+  );
 }
 
 //Provides: caml_binaryen_memory_init
