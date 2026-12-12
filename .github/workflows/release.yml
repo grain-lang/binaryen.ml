@@ -94,7 +94,7 @@ jobs:
   npm-release:
     needs: [add-archive]
     name: Publish to npm registry
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
