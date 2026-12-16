@@ -48,6 +48,14 @@ jobs:
         with:
           submodules: "recursive"
 
+      # Esy installs sources before it can import the compiled dependencies in _export.
+      - name: Cache Esy sources
+        if: runner.os != 'Windows'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .esy/source/1/i
+          key: ${{ runner.os }}-${{ runner.arch }}-esy-0.9.2-sources-${{ hashFiles('esy.lock/**') }}
+
       - name: Install local dependencies
         run: |
           esy install
