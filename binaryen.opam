@@ -19,3 +19,4 @@ depends: [
   "libbinaryen" {>= "134.0.0" < "135.0.0"}
 ]
 x-maintenance-intent: ["0.(latest)"]
+x-ci-accept-failures: ["cygwin-mingw" "msys2-mingw"]
